@@ -8,7 +8,7 @@ import {
   type MetaFunction,
 } from 'react-router';
 
-import { AppNav } from './app-nav';
+import { AppShell } from './app-nav';
 import stylesHref from './app.css?url';
 
 export const meta: MetaFunction = () => [
@@ -41,8 +41,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <AppNav />
-        {children}
+        <AppShell>{children}</AppShell>
         <ScrollRestoration />
         <Scripts />
       </body>
