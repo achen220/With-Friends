@@ -1,3 +1,5 @@
+import { Health } from '@capgo/capacitor-health';
+import { useEffect } from 'react';
 import {
   Links,
   Meta,
@@ -50,5 +52,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    async function initHealth() {
+      const { available } = await Health.isAvailable();
+      if (!available) return;
+
+      const status = await Health.checkAuthorization({
+        read: ['steps'],
+        write: [],
+      });
+      if (!status.readAuthorized.includes('steps')) {
+        await Health.requestAuthorization({ read: ['steps'], write: [] });
+      }
+    }
+    initHealth();
+  }, []);
+
   return <Outlet />;
 }

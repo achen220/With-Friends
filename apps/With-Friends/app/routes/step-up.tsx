@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function StepUpComponent() {
   return (
@@ -9,6 +9,7 @@ export default function StepUpComponent() {
         <TabsTrigger value="week">Week</TabsTrigger>
         <TabsTrigger value="month">Month</TabsTrigger>
       </TabsList>
+      <TabsContent value="today"></TabsContent>
     </Tabs>
   );
 }

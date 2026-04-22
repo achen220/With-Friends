@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router';
 
 const navItems = [
@@ -75,7 +75,15 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   );
 }
 
-function Header({ onMenuClick }: { onMenuClick: () => void }) {
+function Header({
+  onMenuClick,
+  isDark,
+  onToggleDark,
+}: {
+  onMenuClick: () => void;
+  isDark: boolean;
+  onToggleDark: () => void;
+}) {
   return (
     <header className="flex items-center h-16 px-4 border-b border-border bg-background shrink-0">
       <button
@@ -99,18 +107,70 @@ function Header({ onMenuClick }: { onMenuClick: () => void }) {
           <line x1="4" x2="20" y1="18" y2="18" />
         </svg>
       </button>
-      <span className="font-semibold text-foreground">With Friends</span>
+      <span className="font-semibold text-foreground flex-1">With Friends</span>
+      <button
+        onClick={onToggleDark}
+        className="p-2 rounded-md hover:bg-accent transition-colors"
+        aria-label="Toggle dark mode"
+      >
+        {isDark ? (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        ) : (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        )}
+      </button>
     </header>
   );
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains('dark'));
+  }, []);
+
+  function toggleDark() {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle('dark', next);
+  }
+
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
-        <Header onMenuClick={() => setSidebarOpen(true)} />
+        <Header
+          onMenuClick={() => setSidebarOpen(true)}
+          isDark={isDark}
+          onToggleDark={toggleDark}
+        />
         <main className="flex-1 overflow-y-auto p-4">{children}</main>
       </div>
     </div>
