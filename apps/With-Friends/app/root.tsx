@@ -4,11 +4,12 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
-  type MetaFunction,
   type LinksFunction,
+  type MetaFunction,
 } from 'react-router';
 
 import { AppNav } from './app-nav';
+import stylesHref from './app.css?url';
 
 export const meta: MetaFunction = () => [
   {
@@ -17,6 +18,7 @@ export const meta: MetaFunction = () => [
 ];
 
 export const links: LinksFunction = () => [
+  { rel: 'stylesheet', href: stylesHref },
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
   {
     rel: 'preconnect',

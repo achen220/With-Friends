@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">With Friends</string>
+    <string name="title_activity_main">With Friends</string>
+    <string name="package_name">com.yourcompany.withfriends</string>
+    <string name="custom_url_scheme">com.yourcompany.withfriends</string>
+</resources>

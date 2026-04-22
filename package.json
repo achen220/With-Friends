@@ -2,17 +2,29 @@
   "name": "@with-friends/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start:ui": "npx nx dev With-Friends",
+    "cap:sync": "npm run cap:sync -w @with-friends/With-Friends",
+    "cap:build": "npx nx build With-Friends && npm run cap:sync"
+  },
   "private": true,
   "dependencies": {
+    "@capacitor/android": "^8.3.1",
+    "@capacitor/core": "^8.3.1",
+    "@capacitor/ios": "^8.3.1",
     "@react-router/node": "^7.12.0",
     "@react-router/serve": "^7.12.0",
+    "@tailwindcss/vite": "^4.2.4",
+    "clsx": "^2.1.1",
     "isbot": "^4.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router": "^7.12.0"
+    "react-router": "^7.12.0",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.4"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.3.1",
     "@eslint/js": "^9.8.0",
     "@nx/cypress": "22.6.5",
     "@nx/eslint": "22.6.5",
